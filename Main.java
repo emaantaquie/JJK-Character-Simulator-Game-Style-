@@ -1,11 +1,16 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.awt.event.ActionEvent;
 import java.io.FileWriter;
 import java.util.Random;
 import java.util.Scanner;
 import java.io.FileNotFoundException;
 import java.io.File;
 import java.io.IOException;
+import javax.swing.*;
+import java.awt.*;
+
+
 
 //CONSTRUCTOR AND SUPERCLASS
 class Character{
@@ -17,6 +22,7 @@ class Character{
     int strength;
     int experience;
     int level;
+    String message;
     Random random = new Random();
 
 
@@ -33,25 +39,25 @@ class Character{
     }
     void fight (){
         int r = random.nextInt(100);
-        if (health > 25 &&  cursedEnergy >=20) {
+        if (health > 30 &&  cursedEnergy >=40) {
             if (r < strength) {
 
-                health -= 20;
-                cursedEnergy -= 20;
+                health -= 30;
+                cursedEnergy -= 40;
                 experience += 100;
-                System.out.println("You won the fight!");
+               message = "You won the fight!";
             } else {
 
                 health -= 30;
                 cursedEnergy -= 40;
                 experience += 20;
-                System.out.println("You lost the fight.");
+               message = "You lost the fight.";
 
             }
         }
 
         else{
-                System.out.println("You're drained out of health or energy!");
+               message = "You're drained out of health or energy!";
             }
 
 
@@ -70,7 +76,7 @@ class Character{
     void rest(){
         health = maxHealth;
         cursedEnergy = maxCE;
-        System.out.println( name + " is resting!");
+        message = ( name + " is resting!");
 
 
     }
@@ -83,22 +89,22 @@ class Character{
             maxHealth +=15;
             maxCE += 15;
             strength += 5;
-            System.out.println("New level unlocked!");
+           message = ("New level unlocked!");
 
         }
         else{
-            System.out.println("Could not level up!");
+            message = ("Could not level up!");
         }
 
 
     }
-    void display(){
-        System.out.println("Character:" + name );
-        System.out.println("Health: " + health +  "/" + maxHealth );
-        System.out.println("Strength: " + strength );
-        System.out.println("Cursed Energy: " + cursedEnergy + "/" + maxCE);
-        System.out.println("Expereience: " + experience );
-        System.out.println("Level: " + level);
+    String displayText(){
+        return ("Character:" + name + "\n"
+        + "Health: " + health +  "/" + maxHealth + "\n"
+        + "Strength: " + strength + "\n"
+      + "Cursed Energy: " + cursedEnergy + "/" + maxCE+ "\n"
+       + "Experience: " + experience + "\n"
+       + "Level: " + level);
 
 
     }
@@ -117,13 +123,13 @@ class Character{
 
             writer.close();
 
-            System.out.println("Your progress is now being saved.");
+            message = ("Your progress is now being saved.");
 
 
 
         }
         catch(IOException e){
-            System.out.println("Progress could not be saved.");
+            message = ("Progress could not be saved.");
         }
 
     }
@@ -132,7 +138,6 @@ class Character{
         try {
             File myFile = new File(name + ".txt");
             Scanner input = new Scanner(myFile);
-            System.out.print("Loading Progress...");
             health = input.nextInt();
             maxHealth = input.nextInt();
             cursedEnergy = input.nextInt();
@@ -142,10 +147,11 @@ class Character{
             level = input.nextInt();
 
             input.close();
+            message = ("Loading Progress...");
         }
 
         catch(FileNotFoundException e){
-            System.out.println("No progress was saved. ");
+            message = ("No progress was saved. ");
 
 
         }
@@ -164,25 +170,26 @@ class Character{
                 if (cursedEnergy >= 100){
                     cursedEnergy -= 100;
                     experience += 100;
-                    System.out.println("Hollow Purple!");
+
+                   message = ("Hollow Purple!");
 
 
                 }
                 else{
-                    System.out.println("Not enough cursed energy ");
+                    message =("Not enough cursed energy ");
 
 
                 }
             }
             @Override
                     void domainExpansion(){
-                if (cursedEnergy >= 300){
-                    cursedEnergy -=300;
+                if (cursedEnergy >= 250){
+                    cursedEnergy -=250;
                     experience+= 150;
-                    System.out.println("Unlimited Void!");
+                    message =("Unlimited Void!");
                 }
                 else{
-                    System.out.println("Not enough cursed energy!");
+                    message =("Not enough cursed energy!");
                 }
             }
 
@@ -200,11 +207,11 @@ class Yuji extends Character {
         if (cursedEnergy >= 75) {
             cursedEnergy -= 75;
             experience += 50;
-            System.out.println("Black Flash!");
+            message =("Black Flash!");
 
 
         } else {
-            System.out.println("Not enough cursed energy ");
+            message =("Not enough cursed energy ");
 
 
         }
@@ -212,12 +219,12 @@ class Yuji extends Character {
 
     @Override
     void domainExpansion() {
-        if (cursedEnergy >= 150) {
-            cursedEnergy -= 150;
+        if (cursedEnergy >= 100) {
+            cursedEnergy -= 100;
             experience += 75;
-            System.out.println("Domain Expansion!");
+            message =("Domain Expansion!");
         } else {
-            System.out.println("Not enough cursed energy!");
+            message =("Not enough cursed energy!");
         }
 
     }
@@ -236,11 +243,11 @@ class Sukuna extends Character {
         if (cursedEnergy >= 100) {
             cursedEnergy -= 100;
             experience += 100;
-            System.out.println("Dismantle!");
+            message =("Dismantle!");
 
 
         } else {
-            System.out.println("Not enough cursed energy ");
+            message =("Not enough cursed energy ");
 
 
         }
@@ -248,12 +255,12 @@ class Sukuna extends Character {
 
     @Override
     void domainExpansion() {
-        if (cursedEnergy >= 250) {
-            cursedEnergy -=250;
+        if (cursedEnergy >= 200) {
+            cursedEnergy -=200;
             experience += 125;
-            System.out.println("Malevolent Shrine!");
+            message =("Malevolent Shrine!");
         } else {
-            System.out.println("Not enough cursed energy!");
+            message =("Not enough cursed energy!");
         }
     }
 }
@@ -265,76 +272,146 @@ class Sukuna extends Character {
 public class Main {
     public static void main(String[] args) {
 
-// TO DO: SELECTION MENU, WHILE LOOP, FILE STORAGE , GUI (OPTIONAL)
-
-        Character [] characters = {
-        new Gojo(), new Yuji(), new Sukuna()
+// TO DO: SELECTION MENU - GUI
+        Character[] characters = {
+                new Gojo(), new Yuji(), new Sukuna()
         };
+//PANEL & FRAME 1 - USE FOR CHARACTER SELECTION
+        JFrame frame = new JFrame("JJK Character Simulator");
+        JPanel panel = new JPanel();
+        frame.setSize(800, 400);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        Scanner input  = new Scanner(System.in);
-        System.out.println("Enter character selection: ");
-        System.out.println("1. Gojo");
-        System.out.println("2.Yuji");
-        System.out.println("3. Sukuna");
-        int selection = input.nextInt();
+        JLabel charc = new JLabel("Select your chracter");
+        JButton gojo = new JButton("Gojo");
+        JButton yuji = new JButton("Yuji");
+        JButton sukuna = new JButton("Sukuna");
 
-        Character s = characters[selection - 1];
-
-
-
-
-
-
-        System.out.println("Enter actions: ");
-        System.out.println("1. Fight");
-        System.out.println("2. Cursed Technique");
-        System.out.println("3. Domain Expansion");
-        System.out.println("4. Rest");
-        System.out.println("5. Level Up");
-        System.out.println("6. Save Progress");
-        System.out.println("7. Load Progress");
-
-        System.out.println("8. Exit Game");
+        panel.add(charc);
+        panel.add(gojo);
+        panel.add(yuji);
+        panel.add(sukuna);
+        frame.add(panel);
+        frame.setVisible(true);
 
 
-    int action  = 0;
-    while( action != 8) {
+        Character[] s = new Character[1];
 
-        action = input.nextInt();
+        JTextArea display = new JTextArea();
+        JLabel start = new JLabel("Start the simulator!");
+        display.setEditable(false);
+
+//PANEL2 & FRAME2 - USE FOR ACTIONS, MESSAGES, AND CONNECT TO CHARACTER
+        JFrame frame2 = new JFrame("Action Menu");
+        JPanel panel2 = new JPanel();
+        frame2.setSize(500, 400);
+        frame2.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 
-        if (action == 1) {
-            s.fight();
-        } else if (action == 2) {
-            s.cursedTechnique();
-        } else if (action == 3) {
-            s.domainExpansion();
+        JButton menu = new JButton("Select action ");
+        JButton fight = new JButton("1. Fight");
+        JButton technique = new JButton("2. Cursed Technique");
+        JButton domain = new JButton("3. Domain Expansion");
+        JButton rest = new JButton("4. Rest");
+        JButton level = new JButton("5. Level Up");
+        JButton sProgress = new JButton("6. Save Progress");
+        JButton lProgress = new JButton("7. Load Progress");
+        JButton exit = new JButton("8. Exit Game");
 
-        } else if (action == 4) {
-            s.rest();
-        } else if (action == 5) {
-            s.level();
-        }
-        else if(action == 6){
-            s.saveProgress();
-        } else if (action == 7) {
-            s.loadProgress();
+//DISPLAY INFO & MSGS FOR ACTIONS - IMPLEMENT ACTIONS
+        fight.addActionListener(e -> {
+            s[0].fight();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
 
-        } else if (action == 8) {
-            System.out.println("You are exiting out of the game!");
 
-        } else {
-            System.out.println("Invalid input.");
-        }
-        s.display();
+        });
+        technique.addActionListener(e -> {
+            s[0].cursedTechnique();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        domain.addActionListener(e -> {
+            s[0].domainExpansion();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        rest.addActionListener(e -> {
+            s[0].rest();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        level.addActionListener(e -> {
+            s[0].level();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        sProgress.addActionListener(e -> {
+            s[0].saveProgress();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        lProgress.addActionListener(e -> {
+            s[0].loadProgress();
+            display.setText(s[0].displayText());
+            start.setText(s[0].message);
+
+
+        });
+        exit.addActionListener(e -> {
+            System.exit(0);
+
+
+        });
+
+        panel2.add(menu);
+        panel2.add(fight);
+        panel2.add(technique);
+        panel2.add(domain);
+        panel2.add(rest);
+        panel2.add(level);
+        panel2.add(sProgress);
+        panel2.add(lProgress);
+        panel2.add(exit);
+        panel2.add(display);
+        panel2.add(start);
+        frame2.add(panel2);
+
+//DISPLAY INFO AND MSGS FOR SPECIFIC CHARACTER
+        gojo.addActionListener(e -> {
+
+            s[0] = characters[0];
+            display.setText(s[0].displayText());
+            frame.dispose();
+            frame2.setVisible(true);
+
+        });
+        yuji.addActionListener(e -> {
+
+            s[0] = characters[1];
+            display.setText(s[0].displayText());
+            frame.dispose();
+            frame2.setVisible(true);
+        });
+
+        sukuna.addActionListener(e -> {
+
+            s[0] = characters[2];
+            display.setText(s[0].displayText());
+            frame.dispose();
+            frame2.setVisible(true);
+        });
+
 
     }
-
-
-
-
-    }
-    }
-
-
-
+}
